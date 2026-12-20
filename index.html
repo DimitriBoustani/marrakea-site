@@ -3,12 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Politique de sécurité du contenu : seules les ressources du site lui-même sont autorisées.
+       Un script injecté ou une ressource externe serait bloqué par le navigateur. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'none'; base-uri 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Marrakea — Conciergerie Airbnb à Marrakech</title>
   <meta name="description" content="Marrakea gère votre bien en location courte durée à Marrakech : loyer garanti ou gestion à revenu partagé.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Projet de formation : on demande aux moteurs de ne pas indexer cette copie du site -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FAF9F7">
+  <meta property="og:title" content="Marrakea — Conciergerie Airbnb à Marrakech">
+  <meta property="og:description" content="Loyer garanti ou gestion à revenu partagé : confiez votre bien en toute sérénité.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://dimitriboustani.github.io/marrakea-site/assets/img/hero-villa.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- La police est hébergée avec le site : aucune requête vers un service tiers -->
+  <link rel="preload" href="assets/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
+  <!-- Petit script chargé tout de suite : il signale au CSS que JavaScript est actif -->
+  <script src="js/init.js"></script>
 </head>
 <body id="haut">
 
@@ -31,9 +44,9 @@
 
       <nav class="nav" id="menu" aria-label="Navigation principale">
         <ul class="nav__list">
-          <li><a href="#services">Services</a></li>
-          <li><a href="#a-propos">A propos</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#services" data-section="services">Services</a></li>
+          <li><a href="#a-propos" data-section="a-propos">A propos</a></li>
+          <li><a href="#contact" data-section="contact">Contact</a></li>
         </ul>
         <a class="btn btn--dark" href="#contact">Nous Contacter</a>
       </nav>
@@ -47,10 +60,10 @@
       <h1 class="hero__title" id="hero-titre">
         Confiez
         <span class="hero__cluster" aria-hidden="true">
-          <img src="assets/img/hero-villa.jpg" alt="">
-          <img src="assets/img/a-propos-riad.jpg" alt="">
-          <img src="assets/img/hero-terrasse.jpg" alt="">
-          <img src="assets/img/avis-suite.jpg" alt="">
+          <img src="assets/img/hero-villa-480.webp" width="800" height="640" alt="">
+          <img src="assets/img/a-propos-riad-480.webp" width="1000" height="800" alt="">
+          <img src="assets/img/hero-terrasse-480.webp" width="1000" height="750" alt="">
+          <img src="assets/img/avis-suite-480.webp" width="900" height="1100" alt="">
         </span>
         votre bien en toute serénité
       </h1>
@@ -64,7 +77,7 @@
 
       <div class="hero__cards">
         <article class="photo-card photo-card--tall">
-          <img src="assets/img/hero-villa.jpg" alt="Villa ocre avec piscine et terrasse à Marrakech">
+          <img fetchpriority="high" src="assets/img/hero-villa.webp" srcset="assets/img/hero-villa-480.webp 480w, assets/img/hero-villa.webp 800w" sizes="(min-width: 1024px) 45vw, 100vw" width="800" height="640" alt="Villa ocre avec piscine et terrasse à Marrakech">
           <span class="chip chip--light photo-card__chip">Notre méthode</span>
           <a class="photo-card__link" href="#services">Gestion 360° de votre bien <span aria-hidden="true">↗</span></a>
         </article>
@@ -77,7 +90,7 @@
         </article>
 
         <article class="photo-card">
-          <img src="assets/img/hero-terrasse.jpg" alt="Terrasse couverte d'une villa donnant sur un jardin">
+          <img src="assets/img/hero-terrasse.webp" srcset="assets/img/hero-terrasse-480.webp 480w, assets/img/hero-terrasse.webp 1000w" sizes="(min-width: 1024px) 45vw, 100vw" width="1000" height="750" alt="Terrasse couverte d'une villa donnant sur un jardin">
           <span class="chip chip--light photo-card__chip photo-card__chip--right">Satisfaction</span>
           <a class="photo-card__link" href="#a-propos">Nos performances actuelles <span aria-hidden="true">↗</span></a>
         </article>
@@ -85,8 +98,8 @@
     </section>
 
     <!-- 3. À PROPOS -->
-    <section class="about container" id="a-propos" aria-labelledby="about-titre">
-      <img class="about__image" src="assets/img/a-propos-riad.jpg" alt="Patio d'un riad avec bassin et salon extérieur">
+    <section class="about container reveal" id="a-propos" aria-labelledby="about-titre">
+      <img class="about__image" loading="lazy" decoding="async" src="assets/img/a-propos-riad.webp" srcset="assets/img/a-propos-riad-480.webp 480w, assets/img/a-propos-riad.webp 1000w" sizes="(min-width: 1024px) 45vw, 100vw" width="1000" height="800" alt="Patio d'un riad avec bassin et salon extérieur">
       <div class="about__content">
         <span class="chip about__chip">A propos</span>
         <h2 id="about-titre">Plus qu’une conciergerie, un contrat de confiance</h2>
@@ -105,7 +118,7 @@
     </section>
 
     <!-- 4. OFFRE 1 : LOYER GARANTI -->
-    <section class="offer offer--green" id="services" aria-labelledby="offre1-titre">
+    <section class="offer offer--green reveal" id="services" aria-labelledby="offre1-titre">
       <div class="offer__intro">
         <span class="chip chip--outline">Offre 1 — Loyer Garanti</span>
         <h2 id="offre1-titre">Nous garantissons votre loyer, payé 20 % au-dessus du marché</h2>
@@ -143,7 +156,7 @@
     </section>
 
     <!-- 5. OFFRE 2 : REVENU PARTAGÉ -->
-    <section class="offer offer--beige" aria-labelledby="offre2-titre">
+    <section class="offer offer--beige reveal" aria-labelledby="offre2-titre">
       <div class="offer__intro">
         <span class="chip chip--outline">Offre 2 — Gestion à revenu partagé</span>
         <h2 id="offre2-titre">Nous gérons votre location saisonnière, vous conservez 75 % des revenus</h2>
@@ -181,18 +194,19 @@
     </section>
 
     <!-- 6. AVIS CLIENTS (carrousel) -->
-    <section class="reviews container" aria-labelledby="avis-titre">
+    <section class="reviews container reveal" aria-labelledby="avis-titre">
       <div class="reviews__head">
         <span class="chip">Avis Clients</span>
         <h2 id="avis-titre">Ce que nos clients racontent</h2>
         <div class="reviews__controls">
+          <span class="reviews__count" id="carousel-count" aria-hidden="true">1 / 2</span>
           <button class="round-btn" type="button" data-carousel="prev" aria-label="Avis précédent">←</button>
           <button class="round-btn" type="button" data-carousel="next" aria-label="Avis suivant">→</button>
         </div>
       </div>
 
       <!-- Chaque .slide est un avis. Le JavaScript n'en affiche qu'un à la fois. -->
-      <div class="carousel" aria-live="polite">
+      <div class="carousel" role="group" aria-roledescription="carrousel" aria-label="Avis clients" aria-live="polite">
         <article class="slide is-active">
           <div class="slide__text">
             <h3>« Appartement vide 6 mois par an… devenu une source de revenus réguliers »</h3>
@@ -206,12 +220,12 @@
               <dd>refonte de l’annonce, photos pro, tarification dynamique et accueil sur place. Réservations enchaînées, avis très positifs, reporting régulier.</dd>
             </dl>
             <div class="slide__thumbs">
-              <img src="assets/img/a-propos-riad.jpg" alt="Patio du riad">
-              <img src="assets/img/avis-suite.jpg" alt="Suite avec baignoire">
+              <img loading="lazy" decoding="async" src="assets/img/a-propos-riad-480.webp" width="1000" height="800" alt="Patio du riad">
+              <img loading="lazy" decoding="async" src="assets/img/avis-suite-480.webp" width="900" height="1100" alt="Suite avec baignoire">
             </div>
           </div>
           <figure class="slide__figure">
-            <img src="assets/img/avis-suite.jpg" alt="Suite parentale avec baignoire îlot">
+            <img loading="lazy" decoding="async" src="assets/img/avis-suite.webp" srcset="assets/img/avis-suite-480.webp 480w, assets/img/avis-suite.webp 900w" sizes="(min-width: 1024px) 45vw, 100vw" width="900" height="1100" alt="Suite parentale avec baignoire îlot">
             <figcaption class="slide__quote">
               <strong>Julien M.</strong>
               « J’ai enfin l’impression d’avoir un vrai investissement locatif. L’équipe gère tout à
@@ -220,23 +234,25 @@
           </figure>
         </article>
 
-        <!-- Deuxième avis : contenu d'exemple, à remplacer par un vrai témoignage -->
+        <!-- Second écran : un cas type qui illustre l'offre « loyer garanti ».
+             Ce n'est pas un témoignage : il est présenté comme une illustration. -->
         <article class="slide">
           <div class="slide__text">
-            <h3>« Un loyer fixe chaque mois, sans m’occuper de rien »</h3>
-            <p>Exemple de second témoignage, à remplacer par une étude de cas réelle en loyer garanti.</p>
+            <h3>Cas type : une villa en loyer garanti</h3>
+            <p>Illustration du fonctionnement de l’offre 1 pour un propriétaire qui vit à l’étranger et
+              ne souhaite ni gérer les voyageurs ni dépendre du taux d’occupation.</p>
             <dl class="slide__facts">
-              <dt>Challenges</dt>
-              <dd>à compléter.</dd>
+              <dt>Principe</dt>
+              <dd>bail d’un an avec tacite reconduction, 2 mois de préavis. Marrakea devient le locataire unique du bien.</dd>
               <dt>Résultat</dt>
-              <dd>à compléter.</dd>
+              <dd>un loyer mensuel environ 20 % au-dessus du marché, versé que le logement soit occupé ou non.</dd>
             </dl>
           </div>
           <figure class="slide__figure">
-            <img src="assets/img/hero-terrasse.jpg" alt="Terrasse couverte d'une villa">
+            <img loading="lazy" decoding="async" src="assets/img/hero-terrasse.webp" srcset="assets/img/hero-terrasse-480.webp 480w, assets/img/hero-terrasse.webp 1000w" sizes="(min-width: 1024px) 45vw, 100vw" width="1000" height="750" alt="Terrasse couverte d'une villa donnant sur un jardin">
             <figcaption class="slide__quote">
-              <strong>Témoignage à venir</strong>
-              Texte d’exemple.
+              <strong>Illustration</strong>
+              Exemple de fonctionnement de l’offre, et non un témoignage client.
             </figcaption>
           </figure>
         </article>
@@ -244,7 +260,7 @@
     </section>
 
     <!-- 7. FAQ (accordéon) -->
-    <section class="faq container" aria-labelledby="faq-titre">
+    <section class="faq container reveal" aria-labelledby="faq-titre">
       <span class="chip">FAQ</span>
       <h2 id="faq-titre">Une question ?</h2>
       <p class="faq__intro">Notre FAQ répond aux principales questions des propriétaires qui souhaitent
@@ -289,8 +305,8 @@
     </section>
 
     <!-- 8. CONTACT (formulaire validé en JavaScript) -->
-    <section class="contact container" id="contact" aria-labelledby="contact-titre">
-      <img class="contact__image" src="assets/img/contact-piscine.jpg" alt="Piscine et transats d'une villa à Marrakech">
+    <section class="contact container reveal" id="contact" aria-labelledby="contact-titre">
+      <img class="contact__image" loading="lazy" decoding="async" src="assets/img/contact-piscine.webp" srcset="assets/img/contact-piscine-480.webp 480w, assets/img/contact-piscine.webp 900w" sizes="(min-width: 1024px) 45vw, 100vw" width="900" height="800" alt="Piscine et transats d'une villa à Marrakech">
       <div class="contact__content">
         <span class="chip contact__chip">Contact</span>
         <h2 id="contact-titre">Contactez-nous pour votre bien à Marrakech</h2>
@@ -325,11 +341,12 @@
           </div>
           <div class="field">
             <label class="visually-hidden" for="message">Message</label>
-            <textarea id="message" name="message" rows="3" placeholder="Message" required maxlength="1000"></textarea>
+            <textarea id="message" name="message" rows="3" placeholder="Message" required maxlength="1000" aria-describedby="message-compteur"></textarea>
+            <p class="field__hint" id="message-compteur">0 / 1000 caractères</p>
             <p class="field__error" id="message-erreur" aria-live="polite"></p>
           </div>
           <p class="form__legal">Vos données servent uniquement à vous recontacter. Voir la
-            <a href="#">politique de confidentialité</a>.</p>
+            <a href="https://www.marrakeahome.com/privacy-policy" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.</p>
           <div class="form__actions">
             <button class="btn btn--dark btn--large" type="submit">Envoyer</button>
           </div>
@@ -358,12 +375,14 @@
       </div>
 
       <div class="footer__cols">
-        <address class="footer__address">
+        <div class="footer__contact">
           <h2>Bureau Principal</h2>
-          <p>Place de la liberté, Avenue Hassan et Mohamed V, Berdai</p>
-          <p><a href="tel:+212663162321">+212 663-162321</a></p>
-          <p><a href="mailto:contact@marrakeahome.com">contact@marrakeahome.com</a></p>
-        </address>
+          <address class="footer__address">
+            <p>Place de la liberté, Avenue Hassan et Mohamed V, Berdai</p>
+            <p><a href="tel:+212663162321">+212&nbsp;663&#8209;162321</a></p>
+            <p><a href="mailto:contact@marrakeahome.com">contact@marrakeahome.com</a></p>
+          </address>
+        </div>
 
         <div class="footer__newsletter">
           <h2>Restez informé avec Marrakea</h2>
@@ -380,13 +399,14 @@
               <input id="newsletter-consent" name="consentement" type="checkbox" required> Oui, inscrivez-moi
             </label>
             <p class="newsletter__message" id="newsletter-message" role="status"></p>
+            <p class="newsletter__note">Projet de formation : ce site est une reproduction, le site officiel est <a href="https://www.marrakeahome.com">marrakeahome.com</a>.</p>
           </form>
         </div>
       </div>
 
       <ul class="footer__legal">
-        <li><a href="#">Politique de confidentialité</a></li>
-        <li><a href="#">Conditions d’utilisation</a></li>
+        <li><a href="https://www.marrakeahome.com/privacy-policy" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a></li>
+        <li><a href="https://www.marrakeahome.com/terms" target="_blank" rel="noopener noreferrer">Conditions d’utilisation</a></li>
       </ul>
     </div>
   </footer>
