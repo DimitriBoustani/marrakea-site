@@ -1,92 +1,103 @@
-# Marrakea — page d'accueil
+# Marrakea — site web Flask
 
-Intégration front-end de la page d'accueil de Marrakea, conciergerie de location courte durée à Marrakech.
-Projet réalisé pour le titre professionnel Développeur web et web mobile, bloc 1 (front-end).
+Page d'accueil de Marrakea, conciergerie de location courte durée à Marrakech, développée avec Flask selon l'architecture MVC.
+Projet réalisé pour le titre professionnel Développeur web et web mobile, bloc 1.
 
-**Démo en ligne : https://dimitriboustani.github.io/marrakea-site/**
+**Démo statique en ligne : https://dimitriboustani.github.io/marrakea-site/**
 
-Le site officiel, [marrakeahome.com](https://www.marrakeahome.com), a été créé avec Wix. Ce dépôt en est la version codée à la main, à partir d'une maquette Figma. La démo demande aux moteurs de recherche de ne pas l'indexer, pour ne pas concurrencer le site officiel.
+Le site officiel, [marrakeahome.com](https://www.marrakeahome.com), a été créé avec Wix. Ce dépôt en est la version codée, à partir d'une maquette Figma. La démo demande aux moteurs de recherche de ne pas l'indexer, pour ne pas concurrencer le site officiel.
 
 ## Démarche
 
 1. Zoning, wireframe et maquette finale dans Figma : [fichier Figma](https://www.figma.com/design/CjYPcRB3tCGEfZUfYgAoaC)
-2. Intégration statique en HTML et CSS, approche mobile first
-3. Partie dynamique en JavaScript natif
-4. Tests, validation du HTML et audit Lighthouse
+2. Diagramme UML de cas d'utilisation
+3. Application Flask en MVC, front-end en HTML, CSS et JavaScript natif
+4. Tests avec pytest, contrôles automatiques avant chaque commit (Black, Flake8)
 
-## Structure du projet
+## Architecture MVC
 
 ```
-index.html          page unique, neuf sections
-404.html            page d'erreur servie par GitHub Pages
-css/style.css       charte en variables CSS, mise en page Flexbox et Grid
-js/init.js          signale au CSS que JavaScript est actif
-js/main.js          menu, accordéon, carrousel, formulaires, lien actif, apparitions
-assets/img/         photos au format WebP, en deux largeurs
-assets/fonts/       police Rubik (fichier variable WOFF2)
-assets/favicon.svg  icône du site
+app/
+  __init__.py              création de l'application, en-têtes de sécurité
+  models/                  MODÈLE : données et règles métier, sans dépendance à Flask
+    contact.py             demande de contact et règles de validation
+    content.py             contenus de la page (offres, chiffres, FAQ)
+    visit_counter.py       compteur anonyme de pages vues
+    webhook.py             envoi des demandes valides vers un webhook Make
+  controllers/             CONTRÔLEUR : reçoit la requête, appelle le modèle, choisit la vue
+    main_controller.py     routes /, /contact, /newsletter, /api/visit, page 404
+  templates/               VUE : gabarits Jinja
+    base.html, index.html, 404.html, partials/
+  static/                  CSS, JavaScript, photos, police
+tests/                     tests unitaires, fonctionnels et de sécurité
+freeze.py                  export statique pour la démo GitHub Pages
+run.py                     lancement du serveur de développement
 ```
+
+## Installation
+
+```
+git clone https://github.com/DimitriBoustani/marrakea-site.git
+cd marrakea-site
+python -m venv .venv
+.venv\Scripts\activate          # Windows (source .venv/bin/activate sous macOS et Linux)
+pip install -r requirements-dev.txt
+pre-commit install
+python run.py                   # http://127.0.0.1:5000
+```
+
+## Tests et qualité
+
+```
+python -m pytest        # 34 tests
+black --check .
+flake8 .
+```
+
+Le fichier `.pre-commit-config.yaml` lance Black, Flake8 et pytest avant chaque commit : un commit qui casse un test est refusé.
+
+Conventions : code, commentaires et messages de commit en anglais, noms en `snake_case`, annotations de type sur toutes les fonctions Python.
 
 ## Fonctionnalités
 
 | Fonctionnalité | Détail |
 | --- | --- |
-| Menu mobile | Repliable sous 768 px, état exposé par `aria-expanded`, fermeture avec Échap |
-| Lien actif | Le lien de la section affichée est souligné (`IntersectionObserver`) |
-| Accordéon FAQ | Une question ouverte à la fois, boutons reliés aux panneaux par `aria-controls` |
-| Carrousel des avis | Boutons précédent et suivant, flèches du clavier, compteur, défilement en boucle |
-| Formulaire de contact | Validation champ par champ, messages d'erreur sous le champ, compteur de caractères |
+| Formulaire de contact | Validation en JavaScript puis de nouveau côté serveur, jeton CSRF, redirection après envoi |
 | Newsletter | E-mail valide et consentement obligatoires |
-| Apparition des sections | Animation au défilement, désactivée si l'utilisateur réduit les animations |
+| Bandeau cookies | Le script de mesure d'audience n'est chargé qu'après accord ; refuser est aussi simple qu'accepter |
+| Menu mobile | Repliable sous 768 px, `aria-expanded`, fermeture avec Échap |
+| Accordéon FAQ | Une question ouverte à la fois, boutons reliés aux panneaux par `aria-controls` |
+| Carrousel des avis | Boutons, flèches du clavier, compteur, défilement en boucle |
+| Lien actif et apparitions | `IntersectionObserver`, animations coupées avec `prefers-reduced-motion` |
 
-## Responsive
+## Sécurité et RGPD
 
-Trois paliers : mobile (base), tablette à partir de 768 px, ordinateur à partir de 1024 px. La maquette de référence fait 1440 px de large. Les photos existent en deux largeurs et le navigateur choisit la plus adaptée (`srcset`).
+- En-têtes HTTP : Content-Security-Policy (ressources du site uniquement), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`
+- Jeton CSRF sur les deux formulaires, cookie de session `HttpOnly` et `SameSite=Lax`
+- Validation côté serveur de toutes les saisies, échappement automatique par Jinja (XSS)
+- Aucun script en ligne, aucune ressource tierce : la police est hébergée avec le site
+- Aucune donnée personnelle stockée : une demande valide est transmise au webhook Make s'il est configuré, sinon elle n'est pas conservée
+- Consentement : case newsletter non cochée par défaut, mesure d'audience anonyme et sans cookie, chargée seulement après accord
 
-## Accessibilité
+## Configuration
 
-- Structure sémantique : `header`, `nav`, `main`, `section`, `footer`, un seul `h1`
-- Lien d'évitement vers le contenu, contour visible au clavier
-- Champs étiquetés, erreurs annoncées (`aria-live`) et champs marqués `aria-invalid`
-- Animations coupées avec `prefers-reduced-motion`
-- Sans JavaScript, tout le contenu reste lisible
+Variables d'environnement, toutes facultatives :
 
-## Sécurité et données personnelles
+| Variable | Rôle |
+| --- | --- |
+| `SECRET_KEY` | Clé de signature de la session (générée au démarrage si absente) |
+| `MAKE_WEBHOOK_URL` | Webhook Make qui reçoit les demandes de contact valides |
+| `TALLY_FORM_URL` | Formulaire Tally proposé en complément du formulaire de contact |
 
-- Politique de sécurité du contenu (CSP) : seuls les fichiers du site sont autorisés, aucun script en ligne
-- Les saisies sont affichées avec `textContent`, jamais `innerHTML` : aucun code saisi n'est exécuté (XSS)
-- La validation côté navigateur aide l'utilisateur mais ne protège pas un serveur : elle devra être refaite côté serveur
-- Le site est statique : les formulaires n'envoient aucune donnée. L'envoi réel relève du back-end (bloc 2)
-- La case de consentement de la newsletter n'est pas cochée par défaut
-- Aucune dépendance externe : la police est hébergée avec le site, aucun service tiers n'est appelé
-- Liens externes ouverts avec `rel="noopener noreferrer"`
+## Démo statique
+
+GitHub Pages ne peut pas exécuter Flask. `python freeze.py` exporte la page dans `build/` ; cet export est publié sur la branche `gh-pages`. Dans la démo, les formulaires sont validés en JavaScript et n'envoient rien.
 
 ## Qualité mesurée
 
-Audit Lighthouse du 20 décembre 2026, en local :
+Audit Lighthouse du 20 décembre 2026, en local : performance 99 (mobile) et 100 (ordinateur), accessibilité 100, bonnes pratiques 100. Le score SEO est volontairement bas, la page portant `noindex`.
 
-| Catégorie | Mobile | Ordinateur |
-| --- | --- | --- |
-| Performance | 99 | 100 |
-| Accessibilité | 100 | 100 |
-| Bonnes pratiques | 100 | 100 |
-| SEO | 63 | 63 |
-
-Le score SEO est volontairement bas : la page porte `noindex`, ce que Lighthouse pénalise.
-Le HTML est validé sans erreur avec html-validate.
-
-## Lancer le site
-
-Ouvrir `index.html` dans un navigateur, ou lancer un serveur local :
-
-```
-python -m http.server 8000
-```
-
-## Contenus
+## Contenus et crédits
 
 Les textes et les photos viennent du site officiel. Les réponses de la FAQ sont reformulées, et le second écran du carrousel est un cas type présenté comme une illustration, pas un témoignage.
-
-## Crédits
-
 Police Rubik, The Rubik Project Authors, licence SIL Open Font License 1.1.
