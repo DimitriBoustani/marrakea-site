@@ -1,0 +1,50 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <a class="logo logo--light" href="#top"><span class="logo__mark" aria-hidden="true"></span>Marrakea</a>
+      <ul class="footer__nav">
+        <li><a class="pill-link" href="#services">Services</a></li>
+        <li><a class="pill-link" href="#about">A propos</a></li>
+        <li><a class="pill-link" href="#contact">Contact</a></li>
+        <li><a class="pill-link pill-link--round" href="#top" aria-label="Retour en haut de page">↑</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__cols">
+      <div class="footer__contact">
+        <h2>Bureau Principal</h2>
+        <address class="footer__address">
+          <p>Place de la liberté, Avenue Hassan et Mohamed V, Berdai</p>
+          <p><a href="tel:+212663162321">+212&nbsp;663&#8209;162321</a></p>
+          <p><a href="mailto:contact@marrakeahome.com">contact@marrakeahome.com</a></p>
+        </address>
+      </div>
+
+      <div class="footer__newsletter" id="newsletter">
+        <h2>Restez informé avec Marrakea</h2>
+        <p>Inscrivez-vous à notre newsletter pour recevoir nos conseils propriétaires, l’actualité de
+          la location saisonnière à Marrakech et nos opportunités à ne pas manquer.</p>
+        <form class="newsletter" id="newsletter-form" method="post" action="{{ url_for('main.subscribe_newsletter') }}" novalidate{% if static_export %} data-static-export="true"{% endif %}>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <div class="newsletter__row">
+            <label class="visually-hidden" for="newsletter-email">Email</label>
+            <input id="newsletter-email" name="email" type="email" placeholder="Email" autocomplete="email" required>
+            <button class="btn btn--light" type="submit">Envoyer</button>
+          </div>
+          <!-- Consent: the box is never ticked by default (GDPR). -->
+          <label class="newsletter__consent">
+            <input id="newsletter-consent" name="consent" type="checkbox" required> Oui, inscrivez-moi
+          </label>
+          <p class="newsletter__message" id="newsletter-message" role="status">{% for message in get_flashed_messages(category_filter=["newsletter"]) %}{{ message }}{% endfor %}</p>
+          <p class="newsletter__note">Projet de formation : ce site est une reproduction, le site officiel est <a href="https://www.marrakeahome.com">marrakeahome.com</a>.</p>
+        </form>
+      </div>
+    </div>
+
+    <ul class="footer__legal">
+      <li><button class="link-button" type="button" id="cookie-settings">Gérer les cookies</button></li>
+      <li><a href="https://www.marrakeahome.com/privacy-policy" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a></li>
+      <li><a href="https://www.marrakeahome.com/terms" target="_blank" rel="noopener noreferrer">Conditions d’utilisation</a></li>
+    </ul>
+  </div>
+</footer>

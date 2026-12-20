@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The same policy is also sent as an HTTP header by Flask (see app/__init__.py). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>{% block title %}Marrakea — Conciergerie Airbnb à Marrakech{% endblock %}</title>
+  <meta name="description" content="Marrakea gère votre bien en location courte durée à Marrakech : loyer garanti ou gestion à revenu partagé.">
+  <!-- Training project: search engines are asked not to index this copy of the site. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FAF9F7">
+  <meta property="og:title" content="Marrakea — Conciergerie Airbnb à Marrakech">
+  <meta property="og:description" content="Loyer garanti ou gestion à revenu partagé : confiez votre bien en toute sérénité.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="{{ url_for('static', filename='assets/favicon.svg') }}" type="image/svg+xml">
+  <!-- The font is hosted with the site: no request is sent to a third party. -->
+  <link rel="preload" href="{{ url_for('static', filename='assets/fonts/rubik-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <!-- Loaded first: tells the CSS that JavaScript is available. -->
+  <script src="{{ url_for('static', filename='js/init.js') }}"></script>
+</head>
+<body id="top">
+  {% block body %}{% endblock %}
+</body>
+</html>
