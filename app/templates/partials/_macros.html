@@ -1,0 +1,32 @@
+{# Reusable template helpers. #}
+
+{# Line icons used by the offer features. #}
+{% macro icon(name) %}
+<svg class="feature__icon" viewBox="0 0 24 24" aria-hidden="true">
+  {% if name == "contract" %}<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><circle cx="12" cy="14" r="3"/>
+  {% elif name == "home" %}<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 15h6"/>
+  {% elif name == "tools" %}<path d="M14 6l4 4"/><path d="M4 20l10-10 4 4L8 24"/><path d="M16 4l4 4"/>
+  {% elif name == "checklist" %}<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8l1.5 1.5L12 7"/><path d="M8 14l1.5 1.5L12 13"/><path d="M14 9h3M14 15h3"/>
+  {% elif name == "shield" %}<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>
+  {% endif %}
+</svg>
+{% endmacro %}
+
+{# Responsive photo: the browser picks the 480 px or the full-size file. #}
+{% macro photo(name, width, height, alt, css_class="", lazy=True, priority=False) %}
+<img{% if css_class %} class="{{ css_class }}"{% endif %}{% if lazy %} loading="lazy" decoding="async"{% endif %}{% if priority %} fetchpriority="high"{% endif %} src="{{ url_for('static', filename='assets/img/' ~ name ~ '.webp') }}" srcset="{{ url_for('static', filename='assets/img/' ~ name ~ '-480.webp') }} 480w, {{ url_for('static', filename='assets/img/' ~ name ~ '.webp') }} {{ width }}w" sizes="(min-width: 1024px) 45vw, 100vw" width="{{ width }}" height="{{ height }}" alt="{{ alt }}">
+{% endmacro %}
+
+{# Small photo used for thumbnails and the round pictures of the title. #}
+{% macro thumbnail(name, width, height, alt="") %}
+<img src="{{ url_for('static', filename='assets/img/' ~ name ~ '-480.webp') }}" width="{{ width }}" height="{{ height }}" alt="{{ alt }}">
+{% endmacro %}
+
+{# One field of the contact form with its server-side value and error. #}
+{% macro field(name, label, type="text", autocomplete="", required=True, maxlength=60, values={}, errors={}) %}
+<div class="field">
+  <label class="visually-hidden" for="{{ name }}">{{ label }}</label>
+  <input id="{{ name }}" name="{{ name }}" type="{{ type }}" placeholder="{{ label }}" autocomplete="{{ autocomplete }}"{% if required %} required{% endif %} maxlength="{{ maxlength }}" value="{{ values.get(name, '') }}"{% if errors.get(name) %} aria-invalid="true"{% endif %}>
+  <p class="field__error" id="{{ name }}-error" aria-live="polite">{{ errors.get(name, '') }}</p>
+</div>
+{% endmacro %}

@@ -1,4 +1,4 @@
-// Ajoute la classe « js » sur <html> avant l'affichage de la page.
-// Le CSS ne masque les sections à animer que si cette classe est présente :
-// sans JavaScript, tout le contenu reste visible.
+// Add the "js" class on <html> before the page is displayed.
+// The CSS only hides the sections to animate when this class is present:
+// without JavaScript, all the content stays visible.
 document.documentElement.classList.add('js');
