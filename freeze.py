@@ -20,9 +20,10 @@ freezer = Freezer(app, with_no_argument_rules=False, log_url_for=False)
 
 
 @freezer.register_generator
-def home_page():  # type: ignore[no-untyped-def]
-    """Only the home page is exported."""
+def pages():  # type: ignore[no-untyped-def]
+    """Export the home page and the legal notice page."""
     yield "main.home", {}
+    yield "main.legal_notice", {}
 
 
 if __name__ == "__main__":

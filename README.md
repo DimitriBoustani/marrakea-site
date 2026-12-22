@@ -24,9 +24,9 @@ models/                    MODÈLE : données et règles métier, sans dépendan
   visit_counter.py         compteur anonyme de pages vues
   webhook.py               envoi des demandes valides vers un webhook Make
 controllers/               CONTRÔLEUR : reçoit la requête, appelle le modèle, choisit la vue
-  main_controller.py       routes /, /contact, /newsletter, /api/visit, page 404
+  main_controller.py       routes /, /mentions-legales/, /contact, /newsletter, /api/visit, page 404
 templates/                 VUE : gabarits Jinja
-  base.html, index.html, 404.html, partials/
+  base.html, index.html, legal.html, 404.html, partials/
 static/                    CSS, JavaScript, photos, police
 tests/                     tests unitaires, fonctionnels et de sécurité
 freeze.py                  export statique pour la démo GitHub Pages
@@ -48,7 +48,7 @@ python app.py                   # http://127.0.0.1:5000
 ## Tests et qualité
 
 ```
-python -m pytest        # 34 tests
+python -m pytest        # 36 tests
 black --check .
 flake8 .
 mypy app.py models controllers
