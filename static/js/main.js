@@ -78,7 +78,7 @@ carousel.addEventListener('keydown', (event) => {
 });
 
 /* ---------- 4. Contact form validation ----------
-   The same rules are checked again on the server (app/models/contact.py):
+   The same rules are checked again on the server (models/contact.py):
    client-side validation helps the user, it never replaces the server. */
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_PATTERN = /^\+?[0-9 .-]{8,20}$/;

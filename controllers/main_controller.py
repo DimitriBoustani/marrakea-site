@@ -16,10 +16,10 @@ from flask import (
 )
 from werkzeug.wrappers import Response as WerkzeugResponse
 
-from app.models.contact import ContactRequest, is_valid_email
-from app.models.content import get_faq, get_offers, get_stats
-from app.models.visit_counter import visit_counter
-from app.models.webhook import send_to_webhook
+from models.contact import ContactRequest, is_valid_email
+from models.content import get_faq, get_offers, get_stats
+from models.visit_counter import visit_counter
+from models.webhook import send_to_webhook
 
 main_blueprint = Blueprint("main", __name__)
 

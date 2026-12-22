@@ -17,21 +17,20 @@ Le site officiel, [marrakeahome.com](https://www.marrakeahome.com), a été cré
 ## Architecture MVC
 
 ```
-app/
-  __init__.py              création de l'application, en-têtes de sécurité
-  models/                  MODÈLE : données et règles métier, sans dépendance à Flask
-    contact.py             demande de contact et règles de validation
-    content.py             contenus de la page (offres, chiffres, FAQ)
-    visit_counter.py       compteur anonyme de pages vues
-    webhook.py             envoi des demandes valides vers un webhook Make
-  controllers/             CONTRÔLEUR : reçoit la requête, appelle le modèle, choisit la vue
-    main_controller.py     routes /, /contact, /newsletter, /api/visit, page 404
-  templates/               VUE : gabarits Jinja
-    base.html, index.html, 404.html, partials/
-  static/                  CSS, JavaScript, photos, police
+app.py                     point d'entrée : crée l'application, en-têtes de sécurité
+models/                    MODÈLE : données et règles métier, sans dépendance à Flask
+  contact.py               demande de contact et règles de validation
+  content.py               contenus de la page (offres, chiffres, FAQ)
+  visit_counter.py         compteur anonyme de pages vues
+  webhook.py               envoi des demandes valides vers un webhook Make
+controllers/               CONTRÔLEUR : reçoit la requête, appelle le modèle, choisit la vue
+  main_controller.py       routes /, /contact, /newsletter, /api/visit, page 404
+templates/                 VUE : gabarits Jinja
+  base.html, index.html, 404.html, partials/
+static/                    CSS, JavaScript, photos, police
 tests/                     tests unitaires, fonctionnels et de sécurité
 freeze.py                  export statique pour la démo GitHub Pages
-run.py                     lancement du serveur de développement
+Procfile                   commande de démarrage chez un hébergeur (gunicorn)
 ```
 
 ## Installation
@@ -43,7 +42,7 @@ python -m venv .venv
 .venv\Scripts\activate          # Windows (source .venv/bin/activate sous macOS et Linux)
 pip install -r requirements-dev.txt
 pre-commit install
-python run.py                   # http://127.0.0.1:5000
+python app.py                   # http://127.0.0.1:5000
 ```
 
 ## Tests et qualité
@@ -52,9 +51,10 @@ python run.py                   # http://127.0.0.1:5000
 python -m pytest        # 34 tests
 black --check .
 flake8 .
+mypy app.py models controllers
 ```
 
-Le fichier `.pre-commit-config.yaml` lance Black, Flake8 et pytest avant chaque commit : un commit qui casse un test est refusé.
+Le fichier `.pre-commit-config.yaml` lance Black, Flake8, mypy et pytest avant chaque commit : un commit qui casse un test est refusé.
 
 Conventions : code, commentaires et messages de commit en anglais, noms en `snake_case`, annotations de type sur toutes les fonctions Python.
 
@@ -88,6 +88,15 @@ Variables d'environnement, toutes facultatives :
 | `SECRET_KEY` | Clé de signature de la session (générée au démarrage si absente) |
 | `MAKE_WEBHOOK_URL` | Webhook Make qui reçoit les demandes de contact valides |
 | `TALLY_FORM_URL` | Formulaire Tally proposé en complément du formulaire de contact |
+
+## Déploiement
+
+L'application est prête pour un hébergeur Python (Render, Railway…) :
+
+1. `requirements.txt` liste les dépendances de production (Flask, gunicorn).
+2. `Procfile` donne la commande de démarrage : `gunicorn app:app`.
+3. Chez l'hébergeur : relier le dépôt GitHub, puis définir les variables d'environnement (`SECRET_KEY`, et si besoin `MAKE_WEBHOOK_URL`, `TALLY_FORM_URL`).
+4. L'hébergeur fournit l'adresse en HTTPS. Le mode debug reste désactivé en production.
 
 ## Démo statique
 

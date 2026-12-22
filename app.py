@@ -1,11 +1,15 @@
-"""Application factory for the Marrakea website."""
+"""Marrakea website: application entry point.
+
+Development: python app.py  (http://127.0.0.1:5000)
+Production:  gunicorn app:app
+"""
 
 import os
 import secrets
 
 from flask import Flask, Response
 
-from app.controllers.main_controller import main_blueprint
+from controllers.main_controller import main_blueprint
 
 # Only resources served by the site itself are allowed.
 CONTENT_SECURITY_POLICY = (
@@ -50,3 +54,10 @@ def create_app(test_config: dict | None = None) -> Flask:
         return response
 
     return app
+
+
+app = create_app()
+
+if __name__ == "__main__":
+    # Debug mode shows detailed errors: it must stay off in production.
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")

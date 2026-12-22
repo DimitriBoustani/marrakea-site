@@ -2,7 +2,7 @@
 
 from flask.testing import FlaskClient
 
-from app.models.visit_counter import visit_counter
+from models.visit_counter import visit_counter
 
 
 def test_home_page_is_displayed(client: FlaskClient) -> None:

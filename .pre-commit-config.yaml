@@ -10,6 +10,11 @@ repos:
       - id: flake8
   - repo: local
     hooks:
+      - id: mypy
+        name: mypy
+        entry: mypy app.py models controllers
+        language: system
+        pass_filenames: false
       - id: pytest
         name: pytest
         entry: python -m pytest -q
