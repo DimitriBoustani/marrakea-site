@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- The same policy is also sent as an HTTP header by Flask (see app/__init__.py). -->
+  <!-- The same policy is also sent as an HTTP header by Flask (see app.py). -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Marrakea — Conciergerie Airbnb à Marrakech</title>
@@ -409,7 +409,7 @@
 
         <!-- novalidate: browser bubbles are disabled so our own messages are shown. -->
         <form class="form" id="contact-form" method="post" action="contact" novalidate data-static-export="true">
-          <input type="hidden" name="csrf_token" value="rMZv8vHvIJFgNKLpyWMuOurVcS32AdiQa3lYDIraxmM">
+          <input type="hidden" name="csrf_token" value="uEO-Y4_HVuPWOywGqT3FlHHT29oQBTvjvoAPUP516uo">
           <div class="form__row">
             
 <div class="field">
@@ -449,7 +449,7 @@
             <p class="field__error" id="message-error" aria-live="polite"></p>
           </div>
           <p class="form__legal">Vos données servent uniquement à vous recontacter. Voir la
-            <a href="https://www.marrakeahome.com/privacy-policy" target="_blank" rel="noopener noreferrer">politique de confidentialité</a>.</p>
+            <a href="mentions-legales/index.html">politique de confidentialité</a>.</p>
           <div class="form__actions">
             <button class="btn btn--dark btn--large" type="submit">Envoyer</button>
           </div>
@@ -493,7 +493,7 @@
         <p>Inscrivez-vous à notre newsletter pour recevoir nos conseils propriétaires, l’actualité de
           la location saisonnière à Marrakech et nos opportunités à ne pas manquer.</p>
         <form class="newsletter" id="newsletter-form" method="post" action="newsletter" novalidate data-static-export="true">
-          <input type="hidden" name="csrf_token" value="rMZv8vHvIJFgNKLpyWMuOurVcS32AdiQa3lYDIraxmM">
+          <input type="hidden" name="csrf_token" value="uEO-Y4_HVuPWOywGqT3FlHHT29oQBTvjvoAPUP516uo">
           <div class="newsletter__row">
             <label class="visually-hidden" for="newsletter-email">Email</label>
             <input id="newsletter-email" name="email" type="email" placeholder="Email" autocomplete="email" required>
@@ -511,7 +511,7 @@
 
     <ul class="footer__legal">
       <li><button class="link-button" type="button" id="cookie-settings">Gérer les cookies</button></li>
-      <li><a href="https://www.marrakeahome.com/privacy-policy" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a></li>
+      <li><a href="mentions-legales/index.html">Mentions légales et données personnelles</a></li>
       <li><a href="https://www.marrakeahome.com/terms" target="_blank" rel="noopener noreferrer">Conditions d’utilisation</a></li>
     </ul>
   </div>

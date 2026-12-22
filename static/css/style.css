@@ -364,6 +364,14 @@ a { color: inherit; }
 .error-page { min-height: 100vh; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 20px; }
 .error-page h1 { font-size: 2.5rem; }
 
+/* Legal notice page */
+.legal-page { max-width: 760px; padding-top: 48px; padding-bottom: 80px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.legal-page h1 { font-size: 2rem; }
+.legal-page h2 { font-size: 1.25rem; margin-bottom: 8px; }
+.legal-page p { color: var(--text-muted); margin-bottom: 8px; }
+.legal-page a { text-decoration: underline; }
+@media (min-width: 768px) { .legal-page h1 { font-size: 2.5rem; } }
+
 /* Respect the "reduce motion" system setting */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
