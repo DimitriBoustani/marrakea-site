@@ -2,10 +2,10 @@
 
 import pytest
 
-from app.models.contact import ContactRequest, is_valid_email
-from app.models.content import get_faq, get_offers, get_stats
-from app.models.visit_counter import VisitCounter
-from app.models.webhook import send_to_webhook
+from models.contact import ContactRequest, is_valid_email
+from models.content import get_faq, get_offers, get_stats
+from models.visit_counter import VisitCounter
+from models.webhook import send_to_webhook
 
 
 def make_request(**overrides: str) -> ContactRequest:

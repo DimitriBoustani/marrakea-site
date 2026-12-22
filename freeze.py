@@ -12,7 +12,7 @@ app = create_app(
     {
         "STATIC_EXPORT": True,
         "FREEZER_RELATIVE_URLS": True,
-        "FREEZER_DESTINATION": "../build",
+        "FREEZER_DESTINATION": "build",
         "FREEZER_IGNORE_404_NOT_FOUND": True,
     }
 )

@@ -20,4 +20,5 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: black --check .
       - run: flake8 .
+      - run: mypy app.py models controllers
       - run: python -m pytest -q
