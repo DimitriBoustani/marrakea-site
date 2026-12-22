@@ -102,6 +102,12 @@ def record_visit() -> Response:
     return Response(status=204)
 
 
+@main_blueprint.get("/mentions-legales/")
+def legal_notice() -> str:
+    """Display the legal notice and personal data page."""
+    return render_template("legal.html")
+
+
 @main_blueprint.app_errorhandler(404)
 def page_not_found(error: Exception) -> tuple[str, int]:
     """Display the custom 404 page."""

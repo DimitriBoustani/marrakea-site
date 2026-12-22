@@ -77,3 +77,13 @@ def test_unknown_page_returns_custom_404(client: FlaskClient) -> None:
     response = client.get("/unknown-page")
     assert response.status_code == 404
     assert "Cette page n’existe pas" in response.get_data(as_text=True)
+
+
+def test_legal_page_is_displayed(client: FlaskClient) -> None:
+    response = client.get("/mentions-legales/")
+    assert response.status_code == 200
+    assert "Données personnelles" in response.get_data(as_text=True)
+
+
+def test_home_page_links_to_legal_page(client: FlaskClient) -> None:
+    assert "/mentions-legales/" in client.get("/").get_data(as_text=True)

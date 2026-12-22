@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Mentions légales et données personnelles — Marrakea{% endblock %}
+{% block body %}
+  <main class="container legal-page" id="content">
+    <a class="pill-link" href="{{ url_for('main.home') }}">← Retour à l’accueil</a>
+    <h1>Mentions légales et données personnelles</h1>
+
+    <section aria-labelledby="legal-editor">
+      <h2 id="legal-editor">Éditeur du site</h2>
+      <p>Ce site est un projet de formation réalisé par Dimitri Boustani pour le titre professionnel
+        Développeur web et web mobile. Il reproduit la page d’accueil de Marrakea. Le site officiel est
+        <a href="https://www.marrakeahome.com">marrakeahome.com</a>.</p>
+      <p>Contact : <a href="mailto:contact@marrakeahome.com">contact@marrakeahome.com</a></p>
+    </section>
+
+    <section aria-labelledby="legal-hosting">
+      <h2 id="legal-hosting">Hébergement</h2>
+      <p>La démonstration en ligne est hébergée par GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr.
+        Street, San Francisco, CA 94107, États-Unis).</p>
+    </section>
+
+    <section aria-labelledby="legal-data">
+      <h2 id="legal-data">Données personnelles</h2>
+      <p>Le formulaire de contact demande le nom, le prénom, l’adresse e-mail, le téléphone et un message.
+        Ces données servent uniquement à répondre à la demande. Elles ne sont pas enregistrées dans une
+        base de données par ce site et ne sont jamais revendues.</p>
+      <p>La newsletter demande une adresse e-mail et un accord explicite : la case n’est jamais cochée
+        à l’avance.</p>
+      <p>Vous pouvez demander l’accès, la rectification ou l’effacement de vos données en écrivant à
+        l’adresse de contact ci-dessus (règlement général sur la protection des données, RGPD).</p>
+    </section>
+
+    <section aria-labelledby="legal-cookies">
+      <h2 id="legal-cookies">Cookies et mesure d’audience</h2>
+      <p>Le site ne dépose aucun cookie publicitaire. Votre choix dans le bandeau de consentement est
+        gardé dans votre navigateur. La mesure d’audience est un simple compteur anonyme de pages vues :
+        elle ne démarre qu’après votre accord et vous pouvez changer d’avis à tout moment avec le lien
+        « Gérer les cookies » en bas de la page d’accueil.</p>
+    </section>
+  </main>
+{% endblock %}
